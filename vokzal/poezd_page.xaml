@@ -1,0 +1,113 @@
+﻿<Page x:Class="vokzal.poezd_page"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:vokzal"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="950"
+      Title="poezd_page" FontFamily="Comic Sans MS"
+      Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель фильтров -->
+        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="10" Width="950">
+            <!-- Поиск -->
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="Поиск:" FontSize="15" Width="60" Height="30"/>
+                <TextBox Name="TBoxSearch" TextChanged="TBoxSearch_TextChanged" Width="150" Height="30" FontSize="15"/>
+            </StackPanel>
+
+            <!-- Сортировка -->
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="Фильтрация:" FontSize="15" Width="90" Height="30"/>
+                <ComboBox Name="ComboSort" SelectionChanged="ComboSort_SelectionChanged" FontSize="15" Width="150" Height="25">
+                    <ComboBoxItem Content="Название (А–Я)" Tag="name-asc"/>
+                    <ComboBoxItem Content="Название (Я–А)" Tag="name-desc"/>
+                    <ComboBoxItem Content="Кол-во вагонов (↑)" Tag="vagons-asc"/>
+                    <ComboBoxItem Content="Кол-во вагонов (↓)" Tag="vagons-desc"/>
+                    <ComboBoxItem Content="Год выпуска (↑)" Tag="year-asc"/>
+                    <ComboBoxItem Content="Год выпуска (↓)" Tag="year-desc"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Фильтр по типу -->
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="Сортировка:" FontSize="15" Width="90" Height="30"/>
+                <ComboBox Name="ComboType" SelectionChanged="ComboType_SelectionChanged" FontSize="15" Width="150" Height="30">
+                    <ComboBoxItem Content="Все" Tag=""/>
+                    <ComboBoxItem Content="Экспресс" Tag="Экспресс"/>
+                    <ComboBoxItem Content="Скорый" Tag="Скорый"/>
+                    <ComboBoxItem Content="Пассажирский" Tag="Пассажирский"/>
+                    <ComboBoxItem Content="Международный" Tag="Международный"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Кнопка добавления -->
+            <Button Content="Добавить поезд" Click="Add_Click" HorizontalAlignment="Right" Margin="10"/>
+        </WrapPanel>
+
+        <!-- Список поездов -->
+        <ListView Name="PoezdListView" Grid.Row="1" Margin="10">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Изображение -->
+                            <Image Grid.Column="0" Stretch="UniformToFill" HorizontalAlignment="Center" Margin="5">
+                                <Image.Source>
+                                    <Binding Path="Image">
+                                        <Binding.Converter>
+                                            <local:ImagePathToImageSourceConverter/>
+                                        </Binding.Converter>
+                                        <Binding.TargetNullValue>
+                                            <BitmapImage UriSource="/picture.png"/>
+                                        </Binding.TargetNullValue>
+                                    </Binding>
+                                </Image.Source>
+                            </Image>
+
+                            <!-- Текстовые поля с подписями -->
+                            
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                <!-- Строка 1: Название и Тип -->
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock FontSize="20"><Run Text="Название поезда: "/><Run Text="{Binding Nazvanie_poezda}"/></TextBlock>
+                                    <TextBlock FontSize="20" Margin="20,0,0,0"><Run Text="Тип поезда: "/><Run Text="{Binding Tip_poezda}"/></TextBlock>
+                                </StackPanel>
+                                <!-- Строка 2: Количество вагонов и Маршрут -->
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock FontSize="20"><Run Text="Количество вагонов: "/><Run Text="{Binding Kolichestvo_vagonov}"/></TextBlock>
+                                    <TextBlock FontSize="20" Margin="20,0,0,0"><Run Text="Маршрут: "/><Run Text="{Binding Marshrut}"/></TextBlock>
+                                </StackPanel>
+                                <!-- Строка 3: Год выпуска и Производитель -->
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock FontSize="20"><Run Text="Год выпуска: "/><Run Text="{Binding God_vypuska}"/></TextBlock>
+                                    <TextBlock FontSize="20" Margin="20,0,0,0"><Run Text="Производитель: "/><Run Text="{Binding Proizvoditel}"/></TextBlock>
+                                </StackPanel>
+                                <!-- Строка 4: Максимальная скорость -->
+                                <TextBlock FontSize="20" Margin="0,5,0,0"><Run Text="Макс. скорость (км/ч): "/><Run Text="{Binding Skorost_max}"/></TextBlock>
+                            </StackPanel>
+                            <Button Grid.Column="2" Content="Редактировать" Click="EditButton_Click" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10,0,0,0" Width="150" Height="30"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Счётчик записей -->
+        <TextBlock Grid.Row="2" Name="CountTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontWeight="Bold"/>
+    </Grid>
+</Page>

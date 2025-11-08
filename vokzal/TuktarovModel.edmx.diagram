@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f89e4e02cd554c89811d97bcebcc1adc" Name="Diagram1">
+        <EntityTypeShape EntityType="vokzalModel.Brigady_poezdov" Width="1.5" PointX="3" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="vokzalModel.Kassy" Width="1.5" PointX="3.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="vokzalModel.Poezda" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="vokzalModel.Rabotniki_zhd_vokzala" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="vokzalModel.Raspisanie_dvizheniya_poezdov" Width="1.5" PointX="3" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="vokzalModel.Vedomost_prodazh_biletov" Width="1.5" PointX="6" PointY="5.75" IsExpanded="true" />
+        <AssociationConnector Association="vokzalModel.FK_Brigady_Poezd" ManuallyRouted="false" />
+        <AssociationConnector Association="vokzalModel.FK_Brigady_Rabotnik" ManuallyRouted="false" />
+        <AssociationConnector Association="vokzalModel.FK_Kassy_Rabotnik" ManuallyRouted="false" />
+        <AssociationConnector Association="vokzalModel.FK_Vedomost_Kassa" ManuallyRouted="false" />
+        <AssociationConnector Association="vokzalModel.FK_Raspisanie_Poezd" ManuallyRouted="false" />
+        <AssociationConnector Association="vokzalModel.FK_Vedomost_Poezd" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

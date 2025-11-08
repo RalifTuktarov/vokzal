@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35122.118
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "vokzal", "vokzal\vokzal.csproj", "{ED97EF64-55C2-42F3-85D4-ACBC2A0DE567}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ED97EF64-55C2-42F3-85D4-ACBC2A0DE567}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ED97EF64-55C2-42F3-85D4-ACBC2A0DE567}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ED97EF64-55C2-42F3-85D4-ACBC2A0DE567}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ED97EF64-55C2-42F3-85D4-ACBC2A0DE567}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {108DAB59-8792-4D90-BAE5-806EF344AB4F}
+	EndGlobalSection
+EndGlobal
